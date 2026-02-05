@@ -16,6 +16,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      position: relative;
     }
 
     .card {
@@ -41,12 +42,6 @@
       font-size: 18px;
       color: #444;
       margin-bottom: 25px;
-    }
-
-    img {
-      width: 220px;
-      border-radius: 15px;
-      margin-bottom: 20px;
     }
 
     button {
@@ -90,20 +85,29 @@
       50% {transform: translateY(-150px) scale(1.2);}
       100% {transform: translateY(-300px) scale(1);}
     }
+
+    /* Canvas du feu d'artifice */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
   </style>
 </head>
 <body>
 
   <div class="card">
-    <!-- IMAGE -->
-    <img src="https://i.pinimg.com/originals/87/8b/44/878b447ecdbb9a5c1b1c7a8e7cb1b0f7.png" alt="Bob l'éponge avec une fleur">
-
     <!-- PRÉNOM -->
-    <h1>💘 Pour <span>Cyndi</span> 💘</h1>
+    <h1>💘 Pour <span>Cyndi, ma seule baby</span> 💘</h1>
 
     <!-- MESSAGE -->
     <p>
-      Merci d'être entrée dans ma vie, depuis tu es devenue ma plus grande star. Continue de SHINE LIKE A DIAMOND.
+      Merci d'être entrée dans ma vie, depuis tu es devenue ma plus grande star. Continue de SHINE LIKE A DIAMOND
     </p>
 
     <h2>Veux-tu être ma Valentine ?</h2>
@@ -112,15 +116,10 @@
     <button class="no" onclick="non()">Non 😢</button>
   </div>
 
-  <script>
-    function oui() {
-      alert("💖 Of course !!! 😘");
-    }
-    function non() {
-      alert("Tu n'as pas le choix c'est encore un oui ! ");
-    }
+  <canvas id="fireworks"></canvas>
 
-    // Création aléatoire de cœurs
+  <script>
+    // Cœurs qui tombent
     function createHeart() {
       const heart = document.createElement('div');
       heart.className = 'heart';
@@ -129,8 +128,78 @@
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 5000);
     }
+    setInterval(createHeart, 500);
 
-    setInterval(createHeart, 500); // un cœur toutes les 0.5s
+    function oui() {
+      alert("💖 Of course !!! 😘");
+      launchFireworks();
+    }
+
+    function non() {
+      alert("Tu n'as pas le choix c'est encore un oui ! 😏");
+    }
+
+    // Feu d'artifice
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.radius = Math.random() * 3 + 2;
+        this.speedX = (Math.random() - 0.5) * 6;
+        this.speedY = (Math.random() - 0.5) * 6;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.01 + 0.01;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.alpha -= this.decay;
+      }
+      draw() {
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2, false);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function launchFireworks() {
+      const particles = [];
+      const colors = ['#ff4d6d','#ffbb00','#00ff99','#00ccff','#ff66ff'];
+
+      for(let i=0; i<100; i++) {
+        const x = window.innerWidth/2;
+        const y = window.innerHeight/2;
+        const color = colors[Math.floor(Math.random()*colors.length)];
+        particles.push(new Particle(x, y, color));
+      }
+
+      function animate() {
+        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        particles.forEach((p, i) => {
+          p.update();
+          p.draw();
+          if(p.alpha <= 0) particles.splice(i,1);
+        });
+        if(particles.length > 0) requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
   </script>
 
 </body>
