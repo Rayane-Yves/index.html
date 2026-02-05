@@ -3,32 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <title>💖 Saint-Valentin 💖</title>
-
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
     body {
-      background: linear-gradient(135deg, #ffccd5, #ffe6eb);
-      font-family: "Segoe UI", Arial, sans-serif;
-      text-align: center;
-      padding-top: 60px;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ffe6eb, #ffccd5);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow-x: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .card {
       background: white;
       width: 90%;
       max-width: 500px;
-      margin: auto;
-      padding: 35px;
-      border-radius: 20px;
-      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-    }
-
-    img {
-      width: 200px;
-      margin-bottom: 20px;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
     h1 {
+      font-family: 'Pacifico', cursive;
       color: #d6336c;
+      font-size: 32px;
       margin-bottom: 15px;
     }
 
@@ -38,58 +43,94 @@
       margin-bottom: 25px;
     }
 
+    img {
+      width: 220px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
     button {
       font-size: 18px;
-      padding: 12px 28px;
+      padding: 12px 30px;
       border: none;
-      border-radius: 12px;
+      border-radius: 15px;
       cursor: pointer;
       margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
     }
 
     .yes {
       background-color: #ff4d6d;
       color: white;
+      box-shadow: 0 5px 15px rgba(255,77,109,0.4);
     }
 
     .no {
       background-color: #adb5bd;
       color: white;
+      box-shadow: 0 5px 15px rgba(173,181,189,0.4);
+    }
+
+    /* Cœurs animés */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: #ff4d6d;
+      animation: float 5s infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0) scale(1);}
+      50% {transform: translateY(-150px) scale(1.2);}
+      100% {transform: translateY(-300px) scale(1);}
     }
   </style>
 </head>
-
 <body>
 
   <div class="card">
-
-    <!-- 🌸 IMAGE DE BOB L'ÉPONGE -->
-    <!-- 🔴 TU PEUX CHANGER LE LIEN DE L’IMAGE ICI SI TU VEUX -->
+    <!-- IMAGE -->
     <img src="https://i.pinimg.com/originals/87/8b/44/878b447ecdbb9a5c1b1c7a8e7cb1b0f7.png" alt="Bob l'éponge avec une fleur">
 
-    <!-- 🔴 ICI TU METS LE PRÉNOM -->
+    <!-- PRÉNOM -->
     <h1>💘 Pour <span>Cyndi</span> 💘</h1>
 
-    <!-- 🔴 ICI TU METS TON MESSAGE -->
+    <!-- MESSAGE -->
     <p>
-      Merci d'être entré dans ma vie, depuis tu es devenue ma plus grande star. 
+      Merci d'être entrée dans ma vie, depuis tu es devenue ma plus grande star. Continue de SHINE LIKE A DIAMOND.
     </p>
 
-    <h2>Veux-tu être ma Valentine ? </h2>
+    <h2>Veux-tu être ma Valentine ?</h2>
 
     <button class="yes" onclick="oui()">Oui 💖</button>
     <button class="no" onclick="non()">Non 😢</button>
-
   </div>
 
   <script>
     function oui() {
-      alert(" Of course !!! 😘");
+      alert("💖 Of course !!! 😘");
+    }
+    function non() {
+      alert("Tu n'as pas le choix c'est encore un oui ! ");
     }
 
-    function non() {
-      alert("Tu n'as pas le choix c'est encore un oui !");
+    // Création aléatoire de cœurs
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.innerHTML = '❤️';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
     }
+
+    setInterval(createHeart, 500); // un cœur toutes les 0.5s
   </script>
 
 </body>
